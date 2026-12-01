@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMKT — Marcas que no toleran la aproximación</title>
+<meta name="description" content="Elūvia Marketing (EMKT). Agencia bicultural fundada en 2024 en San Miguel de Allende. Where strategy meets soul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream:  '#ECEBE4',
+          bone:   '#F5F3EC',
+          ink:    '#0A0A0A',
+          klein:  '#1D2DD8',
+          klein2: '#0F1EA8',
+          red:    '#E63B1E',
+          red2:   '#B22C14',
+          emkt:   '#263159',
+        },
+        fontFamily: {
+          serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
+          sans:    ['Archivo', 'system-ui', 'sans-serif'],
+        },
+        maxWidth: { frame: '1600px' }
+      }
+    }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #ECEBE4;
+    color: #0A0A0A;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.012em; }
+  .serif em { font-style: italic; }
+  .sans-black { font-family: 'Archivo', system-ui, sans-serif; font-weight: 900; letter-spacing: -0.035em; line-height: 0.86; }
+  .sans-bold  { font-family: 'Archivo', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+
+  /* Typographic scale */
+  .t-mega   { font-size: clamp(90px, 18vw, 280px);  line-height: 0.82; letter-spacing: -0.045em; }
+  .t-huge   { font-size: clamp(64px, 12vw, 180px);  line-height: 0.88; letter-spacing: -0.035em; }
+  .t-xl     { font-size: clamp(48px,  8vw, 120px);  line-height: 0.95; letter-spacing: -0.025em; }
+  .t-lg     { font-size: clamp(32px,  4.5vw, 64px); line-height: 1.02; letter-spacing: -0.02em; }
+
+  /* Underline hover */
+  .u-link { position: relative; display: inline-block; }
+  .u-link::after {
+    content: '';
+    position: absolute; left: 0; bottom: -3px;
+    width: 100%; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 420ms cubic-bezier(.65,.05,.36,1);
+  }
+  .u-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .hair { border-color: rgba(10,10,10,0.14); }
+  .hair-l { border-color: rgba(236,235,228,0.18); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 26px; border-radius: 999px;
+    font-weight: 500; font-size: 15px;
+    transition: background 280ms ease, color 280ms ease, transform 280ms ease;
+  }
+  .btn-ink { background: #0A0A0A; color: #ECEBE4; }
+  .btn-ink:hover { background: #1D2DD8; }
+  .btn-cream { background: #ECEBE4; color: #0A0A0A; }
+  .btn-cream:hover { background: #E63B1E; color: #ECEBE4; }
+
+  /* Count reveal */
+  .count-mask { overflow: hidden; display: inline-block; vertical-align: top; }
+  .count-inner { display: inline-block; transform: translateY(100%); animation: climb 1100ms cubic-bezier(.22,.65,.3,1) 250ms forwards; }
+  @keyframes climb { to { transform: translateY(0); } }
+
+  .rule-t { border-top: 1px solid rgba(10,10,10,0.14); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #1D2DD8; outline-offset: 3px; border-radius: 2px;
+  }
+
+  .v-rot { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+  .case-row { display: grid; grid-template-columns: 84px 1fr 220px; gap: 32px; padding: 44px 0; align-items: baseline; border-top: 1px solid rgba(10,10,10,0.18); }
+  @media (max-width: 768px) {
+    .case-row { grid-template-columns: 56px 1fr; gap: 16px 20px; padding: 32px 0; }
+    .case-row > :nth-child(3) { grid-column: 2 / -1; }
+  }
+
+  /* ========== INVISIBLE FLOATING HEADER ========== */
+  #site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none;
+    transition: color 400ms ease, --pill-contrast 400ms ease;
+  }
+  #site-header > div { pointer-events: none; }
+  #site-header a, #site-header button { pointer-events: auto; }
+  #site-header[data-color="cream"] { color: #0A0A0A; --pill-contrast: #ECEBE4; }
+  #site-header[data-color="ink"]   { color: #ECEBE4; --pill-contrast: #0A0A0A; }
+  #site-header[data-color="klein"] { color: #ECEBE4; --pill-contrast: #1D2DD8; }
+  #site-header[data-color="red"]   { color: #ECEBE4; --pill-contrast: #E63B1E; }
+
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 999px;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    font-family: 'Archivo', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: -0.005em;
+    transition: background 260ms ease, color 260ms ease, transform 260ms ease;
+    cursor: pointer;
+  }
+  .nav-pill:hover { background: currentColor; color: var(--pill-contrast); }
+  .nav-pill[aria-expanded="true"] { background: currentColor; color: var(--pill-contrast); }
+
+  .burger {
+    display: inline-block; width: 16px; height: 10px;
+    position: relative; margin-right: 2px;
+  }
+  .burger::before, .burger::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 1.6px;
+    background: currentColor;
+    transition: transform 320ms cubic-bezier(.4,0,.2,1), top 320ms;
+  }
+  .burger::before { top: 0; }
+  .burger::after  { top: 8px; }
+  .nav-pill.is-open .burger::before { top: 4px; transform: rotate(45deg); }
+  .nav-pill.is-open .burger::after  { top: 4px; transform: rotate(-45deg); }
+
+  /* ========== FULLSCREEN MENU OVERLAY ========== */
+  #menu-overlay {
+    position: fixed; inset: 0; z-index: 60;
+    background: #ECEBE4;
+    opacity: 0; pointer-events: none;
+    transition: opacity 320ms ease;
+  }
+  #menu-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .menu-grid {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: 44px 1fr 1fr 44px;
+    grid-template-rows: 72px 1fr 72px;
+  }
+  @media (max-width: 900px) {
+    .menu-grid { grid-template-columns: 32px 1fr 32px; grid-template-rows: 72px 1fr auto; }
+  }
+
+  /* Vertical edge labels */
+  .menu-edge {
+    display: flex; align-items: center; justify-content: center;
+    border-color: rgba(10,10,10,0.15);
+  }
+  .menu-edge span {
+    font-family: 'Archivo', sans-serif; font-weight: 700;
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(10,10,10,0.6);
+    writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+
+  /* Hover color block (left panel) */
+  #menu-hover-block {
+    transition: background 450ms cubic-bezier(.4,0,.2,1), color 350ms ease;
+    position: relative; overflow: hidden;
+  }
+  #menu-hover-block[data-color="klein"] { background: #1D2DD8; color: #ECEBE4; }
+  #menu-hover-block[data-color="red"]   { background: #E63B1E; color: #ECEBE4; }
+  #menu-hover-block[data-color="ink"]   { background: #0A0A0A; color: #ECEBE4; }
+
+  /* Menu items (right panel) */
+  .menu-item {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid rgba(10,10,10,0.15);
+    cursor: pointer;
+    position: relative;
+    opacity: 0;
+    transform: translateY(32px) rotateX(-18deg);
+    transform-origin: center top;
+  }
+  .menu-item:last-child { border-bottom: 1px solid rgba(10,10,10,0.15); }
+  .menu-overlay.is-open .menu-item,
+  #menu-overlay.is-open .menu-item {
+    animation: wheel-in 680ms cubic-bezier(.22,.65,.3,1) forwards;
+  }
+  #menu-overlay.is-open .menu-item:nth-child(1) { animation-delay: 120ms; }
+  #menu-overlay.is-open .menu-item:nth-child(2) { animation-delay: 180ms; }
+  #menu-overlay.is-open .menu-item:nth-child(3) { animation-delay: 240ms; }
+  #menu-overlay.is-open .menu-item:nth-child(4) { animation-delay: 300ms; }
+  #menu-overlay.is-open .menu-item:nth-child(5) { animation-delay: 360ms; }
+
+  @keyframes wheel-in {
+    0%   { opacity: 0; transform: translateY(32px) rotateX(-18deg); }
+    60%  { opacity: 1; transform: translateY(-4px) rotateX(3deg); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+
+  .menu-item .m-num {
+    font-family: 'Archivo', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(10,10,10,0.45);
+  }
+  .menu-item .m-title {
+    font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-size: clamp(42px, 6vw, 92px); line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: #0A0A0A;
+    transition: color 260ms ease, transform 320ms cubic-bezier(.4,0,.2,1), letter-spacing 320ms ease;
+  }
+  .menu-item .m-tag {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: clamp(16px, 1.6vw, 22px);
+    color: rgba(10,10,10,0.55);
+    transition: color 260ms ease;
+  }
+  .menu-item:hover .m-title { color: #E63B1E; transform: translateX(10px); }
+  .menu-item:hover .m-tag   { color: rgba(10,10,10,0.9); }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .count-inner { animation: none !important; transform: none !important; }
+    #menu-overlay .menu-item { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .menu-item:hover .m-title { transform: none; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ========== EMKT WORDMARK (SVG symbol — original logo, uses currentColor) ========== -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
+  <symbol id="emkt-wordmark" viewBox="0 0 815 204">
+    <g fill="currentColor" transform="translate(-565,-118)">
+      <path d="M588.2,209.4c0-20-.4-35.1-1.1-45.4-.8-10.3-2.1-19.5-4-27.7,12,1.5,30.8,2.3,56.3,2.3s53.2-.7,69.5-2.3c0,7.7-.6,15.9-1.9,24.6-1.3,8.7-2.9,14.5-4.8,17.5-5.6-2.8-12.8-4.9-21.6-6.4-8.8-1.5-17.7-2.3-26.7-2.3s-15.7.5-23.8,1.6c-.9,15.4-1.3,27.7-1.3,36.7,8.1.4,14.3.6,18.3.6,10.9,0,19.4-.3,25.3-.8,5.9-.5,12.5-1.4,19.8-2.7.9,6.4,1.3,11.5,1.3,15.1s-.4,8.6-1.3,15.4c-27-1.5-48.3-2.3-63.7-2.3,0,14.4.3,26.9,1,37.6,7.5,1.5,16.2,2.3,26.1,2.3s20.1-.7,30.1-2.3c10-1.5,18.2-3.6,24.6-6.4,0,7.5-.6,15.6-1.9,24.3-1.3,8.7-2.9,14.6-4.8,17.9-14.8-1.5-35.6-2.3-62.4-2.3s-44.3.8-56.3,2.3c2.4-29.8,3.5-62.3,3.5-97.5Z"/>
+      <path d="M768.1,305.9c1.7-21.9,2.6-53.2,2.6-94s-1.3-57.4-3.9-75.6c7.1-1.3,14.4-1.9,21.9-1.9s16.7.6,25.1,1.9c4.9,12,12.5,29.3,22.7,51.8,10.2,22.5,19.5,42.4,27.8,59.5,8.4-17.6,17.6-37.5,27.7-59.7,10.1-22.2,17.7-39.4,22.8-51.6,6-1.3,13.6-1.9,22.8-1.9s16.3.6,26.4,1.9c-1.1,10.7-1.9,25.4-2.6,43.9-.6,18.6-1,36.1-1,52.6,0,39.3,1.7,63.6,5.1,73-8.4,1.3-16.8,1.9-25.4,1.9s-14.8-.6-23.8-1.9c1.1-10.7,1.9-25.4,2.6-43.9.6-18.6,1-36.1,1-52.6s-.1-19.7-.3-24.5c-9.2,19.1-19.3,40.5-30.1,64.2-10.8,23.7-19.3,42.6-25.3,56.8-3.7,1.1-6.8,1.6-9.3,1.6s-5.4-.5-9-1.6c-9.7-23.4-26.2-59.6-49.6-108.8-.2,7.9-.3,19.8-.3,35.7,0,38.6,1.2,63,3.5,73-5.4,1.3-10.9,1.9-16.7,1.9s-9.2-.6-14.8-1.9Z"/>
+      <path d="M1030,305.9c1.1-12,1.9-26.9,2.6-44.7.6-17.8,1-34.2,1-49.2,0-40.1-1.7-65.3-5.1-75.6,7.7-1.3,16.1-1.9,25.1-1.9s14.8.6,23.8,1.9c-1.5,18-2.7,44.3-3.5,78.8,22.7-24,37.8-41.5,45.2-52.4,7.4-10.9,11.1-19.2,11.1-24.8,14.6-2.4,30.1-3.5,46.7-3.5-21.7,21.2-43.5,44.4-65.6,69.5,32.6,52.3,57.2,84.7,73.7,97.2-7.5,2.6-15.4,4.3-23.6,5.3-8.3,1-17.6,1.4-28.2,1.4-7.7-13.3-24.1-37.6-49.2-73-2.4,2.6-5.7,6.4-10,11.6.2,31.5,1.9,51.4,5.1,59.5-7.3,1.3-14.9,1.9-22.8,1.9s-16.4-.6-26.1-1.9Z"/>
+      <path d="M1266.2,305.9c1.1-11.2,1.9-26.1,2.6-44.9.6-18.8,1-36,1-51.6s-.2-19.3-.6-30.9l-.3-7.7c-26,.2-42.2,1.6-48.6,4.2-1.1-9-1.6-16.2-1.6-21.6s.5-10.3,1.6-16.7c9,.9,21,1.6,36,2.1,15,.5,29.3.8,42.8.8,32.8,0,53-1.4,60.5-4.2,1.1,7.9,1.6,14.2,1.6,18.7,0,6.7-.5,13.2-1.6,19.6-14.4-1.3-30.4-2-47.9-2.3-1.1,21.5-1.6,41.9-1.6,61.5,0,39.7,1.7,64,5.1,73-5.4,1.3-13.4,1.9-24.1,1.9s-14.7-.6-24.8-1.9Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ========== HEADER (adaptive color, no divider) ========== -->
+<header id="site-header" data-color="cream">
+  <div class="px-6 md:px-10 h-[72px] flex items-center justify-between">
+    <a href="#top" aria-label="EMKT — inicio" class="block" style="line-height:0;">
+      <svg viewBox="0 0 815 204" style="width:92px;height:23px;" fill="currentColor" aria-hidden="true"><use href="#emkt-wordmark"/></svg>
+    </a>
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="#contacto" class="nav-pill">agenda</a>
+      <button id="menu-btn" class="nav-pill" aria-expanded="false" aria-controls="menu-overlay" aria-label="Abrir menú">
+        <span class="burger"></span>
+        <span class="menu-label-text">menú</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== FULLSCREEN MENU OVERLAY ========== -->
+<div id="menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú principal">
+  <div class="menu-grid">
+    <!-- Edge labels -->
+    <div class="menu-edge border-r hidden md:flex" style="grid-row: 2 / 3;">
+      <span>escala · 2026 · bicultural</span>
+    </div>
+
+    <!-- Top header row inside overlay -->
+    <div style="grid-column: 1 / -1; grid-row: 1 / 2;" class="flex items-center justify-between px-6 md:px-10 border-b hair">
+      <a href="#top" class="block" style="line-height:0;color:#0A0A0A;" onclick="closeMenu()">
+        <svg viewBox="0 0 815 204" style="width:92px;height:23px;" fill="currentColor" aria-label="EMKT"><use href="#emkt-wordmark"/></svg>
+      </a>
+      <div class="flex items-center gap-2 md:gap-3">
+        <a href="#contacto" class="nav-pill text-ink" style="color:#0A0A0A;--pill-contrast:#ECEBE4;" onclick="closeMenu()">agenda</a>
+        <button class="nav-pill is-open" style="color:#0A0A0A;--pill-contrast:#ECEBE4;" onclick="closeMenu()" aria-label="Cerrar menú">
+          <span class="burger"></span>
+          <span>cerrar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LEFT: hover color block -->
+    <div id="menu-hover-block" data-color="klein" style="grid-column: 2 / 3; grid-row: 2 / 3;" class="relative p-10 md:p-14 flex flex-col justify-between">
+      <div class="flex items-start justify-between">
+        <div class="sans-bold text-[11px] tracking-[0.35em] uppercase opacity-70" id="menu-hover-num">/01</div>
+        <div class="sans-bold text-[10px] tracking-[0.4em] uppercase opacity-60">
+          <span id="menu-hover-countries">mx · us</span>
+        </div>
+      </div>
+      <div>
+        <div class="sans-bold text-[11px] tracking-[0.3em] uppercase opacity-70 mb-6" id="menu-hover-label">agency</div>
+        <div class="serif leading-[0.92]" style="font-size: clamp(56px, 7vw, 120px);" id="menu-hover-title">
+          Elige<br><em>una ruta.</em>
+        </div>
+        <div class="mt-8 sans-bold text-[11px] tracking-[0.3em] uppercase opacity-70" id="menu-hover-meta">
+          pasa el cursor sobre una sección
+        </div>
+      </div>
+      <!-- geometric accent -->
+      <svg class="absolute bottom-6 right-6 w-20 h-20 opacity-25" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,0 61,35 100,35 68,56 80,100 50,74 20,100 32,56 0,35 39,35" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- RIGHT: menu items (the "ruleta") -->
+    <nav aria-label="Navegación principal" style="grid-column: 3 / 4; grid-row: 2 / 3;" class="p-10 md:p-14 flex flex-col justify-center">
+      <div class="sans-bold text-[11px] tracking-[0.35em] uppercase text-ink/55 mb-6">
+        / navegación
+      </div>
+      <div>
+        <a href="#quienes" class="menu-item" data-color="klein" data-num="/01" data-label="agency" data-title="Quiénes&nbsp;somos" data-countries="mx ↔ us">
+          <span class="m-num">01</span>
+          <span class="m-title">QUIÉNES</span>
+          <span class="m-tag">agency</span>
+        </a>
+        <a href="#ecosistema" class="menu-item" data-color="ink" data-num="/02" data-label="branches" data-title="Cuatro<br>ramas." data-countries="data · creative · lab · shop">
+          <span class="m-num">02</span>
+          <span class="m-title">ECOSISTEMA</span>
+          <span class="m-tag">branches</span>
+        </a>
+        <a href="#trabajo" class="menu-item" data-color="red" data-num="/03" data-label="work" data-title="Casos.<br><em>Three&nbsp;figures.</em>" data-countries="2014 → 2026">
+          <span class="m-num">03</span>
+          <span class="m-title">TRABAJO</span>
+          <span class="m-tag">work</span>
+        </a>
+        <a href="#manifiesto" class="menu-item" data-color="klein" data-num="/04" data-label="manifest" data-title="Lo<br><em>demostramos</em>." data-countries="precisión · profundidad · tensión">
+          <span class="m-num">04</span>
+          <span class="m-title">MANIFIESTO</span>
+          <span class="m-tag">manifest</span>
+        </a>
+        <a href="#contacto" class="menu-item" data-color="red" data-num="/05" data-label="let's talk" data-title="Hablemos.<br><em>Let's talk.</em>" data-countries="30 min · sin plantilla">
+          <span class="m-num">05</span>
+          <span class="m-title">CONTACTO</span>
+          <span class="m-tag">let's talk</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Right edge label -->
+    <div class="menu-edge border-l hidden md:flex" style="grid-row: 2 / 3;">
+      <span>est. 2024 · california ↔ mx</span>
+    </div>
+
+    <!-- Bottom row: footer info -->
+    <div style="grid-column: 1 / -1; grid-row: 3 / 4;" class="flex items-center justify-between px-6 md:px-10 border-t hair text-[11px] sans-bold tracking-[0.3em] uppercase text-ink/60">
+      <div class="flex items-center gap-6">
+        <span>SF <span id="menu-clock-sf" class="text-ink">—</span></span>
+        <span>SMA <span id="menu-clock-sma" class="text-ink">—</span></span>
+      </div>
+      <div class="hidden md:block">[correo de contacto] · whatsapp</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="top" data-color="cream" class="pt-[72px] min-h-screen flex flex-col">
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+    <!-- LEFT: cream, serif manifest -->
+    <div class="lg:col-span-8 px-6 md:px-10 pt-16 pb-10 flex flex-col justify-between">
+      <div class="flex items-center justify-between sans-bold text-[12px] tracking-wider uppercase">
+        <span>Elūvia Marketing · fundada 2024</span>
+        <span class="hidden md:inline">México ↔ California</span>
+      </div>
+      <h1 class="serif t-huge mt-16 mb-6">
+        Where strategy<br>
+        meets <em>soul</em>.
+      </h1>
+      <p class="max-w-xl text-[17px] md:text-[19px] text-tinta/75 leading-[1.5] font-light mb-10" style="color:rgba(10,10,10,0.72);">
+        Precisión norteamericana. Alma mexicana. Agencia bicultural para marcas de lujo entre California y San Miguel de Allende.
+      </p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="#contacto" class="btn btn-ink">agenda una conversación</a>
+        <a href="#trabajo" class="u-link sans-bold text-[14px]">ver el trabajo</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: klein blue block with giant "12." -->
+    <div class="lg:col-span-4 bg-klein text-cream relative overflow-hidden flex flex-col">
+      <div class="flex-1 flex items-center justify-center p-6 md:p-10 relative">
+        <div class="text-center">
+          <div class="sans-black t-mega text-cream leading-[0.82]">
+            <span class="count-mask"><span class="count-inner">1</span></span><span class="count-mask"><span class="count-inner" style="animation-delay:380ms">2</span></span><span class="count-mask"><span class="count-inner text-red" style="animation-delay:520ms">.</span></span>
+          </div>
+          <div class="mt-6 sans-bold text-[11px] tracking-[0.35em] uppercase text-cream/80">
+            años combinados · combined
+          </div>
+        </div>
+        <span class="v-rot absolute left-4 top-6 text-[10px] tracking-[0.3em] uppercase sans-bold text-cream/60">elūvia marketing · 2024</span>
+      </div>
+      <div class="border-t hair-l p-6 md:p-10 serif text-[22px] md:text-[26px] leading-[1.1] text-cream">
+        <em>The Bridge</em><br>
+        Builder.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUIÉNES ========== -->
+<section id="quienes" data-color="cream" class="rule-t">
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-7 px-6 md:px-10 py-24 md:py-36">
+      <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-10 text-ink/55">/01 — quiénes</div>
+      <h2 class="serif t-xl mb-10">
+        El puente.<br>
+        <em>The Bridge</em><br>
+        <span class="text-klein">Builder.</span>
+      </h2>
+      <div class="grid md:grid-cols-2 gap-10 text-[16px] md:text-[17px] text-ink/80 leading-[1.6] max-w-3xl">
+        <p>
+          Elūvia Marketing (EMKT) se fundó en abril de 2024 en San Miguel de Allende como hermana de Circulation Studio (EE.&nbsp;UU.) y La Ventana Gris (Perú). Cada proyecto hereda el oficio de dos décadas de trabajo combinado entre sus fundadores.
+        </p>
+        <p>
+          Nuestra diferencia no es la biculturalidad declarada: es el puente que construimos entre la precisión norteamericana y el alma mexicana. El código, los dominios y los datos quedan a nombre del cliente. Lo que entregamos funciona el primer día, y sigue funcionando después.
+        </p>
+      </div>
+    </div>
+    <div class="lg:col-span-5 bg-red text-cream relative overflow-hidden">
+      <div class="h-full flex flex-col justify-between p-8 md:p-14 min-h-[480px]">
+        <div class="sans-bold text-[11px] tracking-[0.35em] uppercase text-cream/80">manifest / manifiesto</div>
+        <blockquote class="serif text-[36px] md:text-[48px] lg:text-[56px] leading-[1.02]">
+          <em>We demonstrate.</em><br>
+          Demostramos.<br>
+          <span class="text-ink">Punto final.</span>
+        </blockquote>
+        <div class="sans-bold text-[11px] tracking-[0.35em] uppercase text-cream/75">
+          — EMKT / principio 02
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EQUIPO ===== -->
+  <div class="border-t hair px-6 md:px-10 py-24 md:py-36">
+    <div class="max-w-frame mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+        <div>
+          <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-6 text-ink/55">equipo · team</div>
+          <h3 class="serif t-lg max-w-3xl">
+            Las personas<br>
+            detrás de <em>EMKT</em>.
+          </h3>
+        </div>
+        <p class="serif italic text-[18px] md:text-[22px] text-ink/60 max-w-xs">Tres fundadores. Dos agencias hermanas.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <!-- Steve -->
+        <article class="group">
+          <div class="relative aspect-[4/5] bg-klein overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center text-cream sans-black text-[180px] leading-none select-none">SL</div>
+            <div class="absolute top-4 left-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">/01</div>
+            <div class="absolute bottom-4 right-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">co-founder</div>
+          </div>
+          <div class="pt-6">
+            <h4 class="sans-black text-[26px] leading-[1.05]">Steve Lepore</h4>
+            <p class="serif italic text-[17px] text-red mt-1">Fundador & Director SEO</p>
+            <p class="text-[14px] text-ink/70 leading-[1.6] mt-4 max-w-sm">13+ años en marketing digital. Fundador de Circulation Studio.</p>
+          </div>
+        </article>
+        <!-- Vanessa -->
+        <article class="group">
+          <div class="relative aspect-[4/5] bg-red overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center text-cream sans-black text-[180px] leading-none select-none">VP</div>
+            <div class="absolute top-4 left-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">/02</div>
+            <div class="absolute bottom-4 right-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">co-founder</div>
+          </div>
+          <div class="pt-6">
+            <h4 class="sans-black text-[26px] leading-[1.05]">Vanessa Pacheco</h4>
+            <p class="serif italic text-[17px] text-red mt-1">Cofundadora & Directora de Arte</p>
+            <p class="text-[14px] text-ink/70 leading-[1.6] mt-4 max-w-sm">Maestría en Visual Merchandising. Fundadora de La Ventana Gris.</p>
+          </div>
+        </article>
+        <!-- Connor -->
+        <article class="group">
+          <div class="relative aspect-[4/5] bg-ink overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center text-cream sans-black text-[180px] leading-none select-none">CO</div>
+            <div class="absolute top-4 left-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">/03</div>
+            <div class="absolute bottom-4 right-4 sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/70">director</div>
+          </div>
+          <div class="pt-6">
+            <h4 class="sans-black text-[26px] leading-[1.05]">Connor Olson</h4>
+            <p class="serif italic text-[17px] text-red mt-1">Director de Ads & Datos</p>
+            <p class="text-[14px] text-ink/70 leading-[1.6] mt-4 max-w-sm">Ingeniería de Iowa State. Enfoque analítico para PPC y analytics.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-10 sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/50">
+        bloques de color como placeholder · reemplazar por fotografía en blanco y negro en producción
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ECOSISTEMA ========== -->
+<section id="ecosistema" data-color="ink" class="bg-ink text-cream rule-t">
+  <div class="px-6 md:px-10 py-24 md:py-40">
+    <div class="max-w-frame mx-auto">
+      <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-10 text-cream/55">/02 — ecosistema</div>
+      <h2 class="serif t-xl mb-24 max-w-5xl">
+        Cuatro ramas.<br>
+        Un solo <em class="text-red">estándar</em>.
+      </h2>
+
+      <div class="divide-y divide-cream/15 border-y border-cream/15">
+        <article class="grid grid-cols-12 gap-6 py-14 md:py-20">
+          <div class="col-span-12 md:col-span-2"><div class="sans-black t-lg text-red">01.</div></div>
+          <div class="col-span-12 md:col-span-5">
+            <h3 class="sans-black text-[44px] md:text-[64px] leading-[0.92]">Data<br>Hub</h3>
+          </div>
+          <div class="col-span-12 md:col-span-5 text-[15px] leading-[1.6] text-cream/80">
+            <p>Analítica avanzada, modelos predictivos, atribución y automatización con IA. Convierte los datos del cliente en decisiones de marketing.</p>
+            <div class="mt-6 sans-bold text-[11px] tracking-[0.25em] uppercase text-cream/55">dirigido a · directores con equipo interno</div>
+          </div>
+        </article>
+        <article class="grid grid-cols-12 gap-6 py-14 md:py-20">
+          <div class="col-span-12 md:col-span-2"><div class="sans-black t-lg text-red">02.</div></div>
+          <div class="col-span-12 md:col-span-5">
+            <h3 class="sans-black text-[44px] md:text-[64px] leading-[0.92]">Creative<br>Branding</h3>
+          </div>
+          <div class="col-span-12 md:col-span-5 text-[15px] leading-[1.6] text-cream/80">
+            <p>Identidad, dirección de arte, naming y posicionamiento. El núcleo histórico de la agencia.</p>
+            <div class="mt-6 sans-bold text-[11px] tracking-[0.25em] uppercase text-cream/55">dirigido a · fundadores que reposicionan</div>
+          </div>
+        </article>
+        <article class="grid grid-cols-12 gap-6 py-14 md:py-20">
+          <div class="col-span-12 md:col-span-2"><div class="sans-black t-lg text-red">03.</div></div>
+          <div class="col-span-12 md:col-span-5">
+            <h3 class="sans-black text-[44px] md:text-[64px] leading-[0.92]">Production<br>Lab</h3>
+          </div>
+          <div class="col-span-12 md:col-span-5 text-[15px] leading-[1.6] text-cream/80">
+            <p>Fotografía, video, dron, contenido editorial y post-producción con criterio propio, sin tercerizar.</p>
+            <div class="mt-6 sans-bold text-[11px] tracking-[0.25em] uppercase text-cream/55">dirigido a · marcas con estándar visual propio</div>
+          </div>
+        </article>
+        <article class="grid grid-cols-12 gap-6 py-14 md:py-20">
+          <div class="col-span-12 md:col-span-2"><div class="sans-black t-lg text-red">04.</div></div>
+          <div class="col-span-12 md:col-span-5">
+            <h3 class="sans-black text-[44px] md:text-[64px] leading-[0.92]">Shop</h3>
+          </div>
+          <div class="col-span-12 md:col-span-5 text-[15px] leading-[1.6] text-cream/80">
+            <p>E-commerce, páginas de venta y campañas de performance medidas por retorno. Donde la marca se vuelve revenue.</p>
+            <div class="mt-6 sans-bold text-[11px] tracking-[0.25em] uppercase text-cream/55">dirigido a · marcas con línea transaccional</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRABAJO ========== -->
+<section id="trabajo" data-color="red" class="grid grid-cols-1 lg:grid-cols-12">
+  <aside class="lg:col-span-4 bg-red text-cream p-8 md:p-14 lg:sticky lg:top-[72px] lg:self-start lg:h-[calc(100vh-72px)] flex flex-col justify-between">
+    <div class="sans-bold text-[11px] tracking-[0.35em] uppercase text-cream/75">/03 — trabajo</div>
+    <h2 class="sans-black text-[64px] md:text-[96px] lg:text-[128px] leading-[0.86]">
+      Work.<br>
+      <span class="serif italic font-normal text-cream/80" style="letter-spacing: -0.015em;">Casos.</span>
+    </h2>
+    <div class="serif text-[20px] md:text-[26px] leading-[1.15] text-cream">
+      <em>Three figures.</em><br>
+      Tres cifras.<br>
+      Un solo estándar.
+    </div>
+  </aside>
+
+  <div class="lg:col-span-8 bg-cream px-6 md:px-14 py-20 md:py-28">
+    <article class="case-row" style="border-top: none;">
+      <div class="sans-black t-lg text-klein">01.</div>
+      <div>
+        <h3 class="serif text-[32px] md:text-[44px] leading-[1.05]">MexLiving</h3>
+        <p class="sans-bold text-[11px] tracking-[0.3em] uppercase mt-3 text-ink/55">Bienes raíces de lujo · 2024</p>
+        <p class="mt-5 text-[15px] text-ink/75 leading-[1.6] max-w-xl">Sistema de identidad completo, brandbook, biblioteca de activos y contenido bilingüe en Instagram y Facebook para propiedades de alta gama en el centro de México.</p>
+      </div>
+      <div class="text-right">
+        <p class="sans-black text-[64px] md:text-[80px] leading-[0.85] text-klein">+245<span class="text-red">%</span></p>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/55 mt-2">tráfico orgánico</p>
+      </div>
+    </article>
+    <article class="case-row">
+      <div class="sans-black t-lg text-klein">02.</div>
+      <div>
+        <h3 class="serif text-[32px] md:text-[44px] leading-[1.05]">Giovanni Llamas Architectural Firm</h3>
+        <p class="sans-bold text-[11px] tracking-[0.3em] uppercase mt-3 text-ink/55">Arquitectura · California · 2024</p>
+        <p class="mt-5 text-[15px] text-ink/75 leading-[1.6] max-w-xl">Sitio de portafolio a medida con arquitectura SEO y presentación de proyectos residenciales y comerciales de alta gama.</p>
+      </div>
+      <div class="text-right">
+        <p class="sans-black text-[64px] md:text-[80px] leading-[0.85] text-klein">38<span class="text-red"></span></p>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/55 mt-2">keywords en primera página</p>
+      </div>
+    </article>
+    <article class="case-row">
+      <div class="sans-black t-lg text-klein">03.</div>
+      <div>
+        <h3 class="serif text-[32px] md:text-[44px] leading-[1.05]">Flor Martínez / AFDP</h3>
+        <p class="sans-bold text-[11px] tracking-[0.3em] uppercase mt-3 text-ink/55">Wellness · San Miguel de Allende</p>
+        <p class="mt-5 text-[15px] text-ink/75 leading-[1.6] max-w-xl">Diseño y desarrollo web bilingüe mobile-first para una profesional de wellness, con clientes internacionales y comunidad local hispanohablante.</p>
+      </div>
+      <div class="text-right">
+        <p class="sans-black text-[64px] md:text-[80px] leading-[0.85] text-klein">12.3<span class="text-red">%</span></p>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/55 mt-2">conversión de leads</p>
+      </div>
+    </article>
+    <article class="case-row">
+      <div class="sans-black t-lg text-klein">04.</div>
+      <div>
+        <h3 class="serif text-[32px] md:text-[44px] leading-[1.05]">Hotel Boutique SMA</h3>
+        <p class="sans-bold text-[11px] tracking-[0.3em] uppercase mt-3 text-ink/55">Hospitalidad · San Miguel de Allende · 2025</p>
+        <p class="mt-5 text-[15px] text-ink/75 leading-[1.6] max-w-xl">Renovación completa de identidad visual, nueva paleta y brandbook bilingüe en todos los puntos de contacto. Campaña en redes y automatización de reservas.</p>
+      </div>
+      <div class="text-right">
+        <p class="sans-black text-[64px] md:text-[80px] leading-[0.85] text-klein">+40<span class="text-red">%</span></p>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/55 mt-2">leads · 6 meses</p>
+      </div>
+    </article>
+    <article class="case-row">
+      <div class="sans-black t-lg text-klein">05.</div>
+      <div>
+        <h3 class="serif text-[32px] md:text-[44px] leading-[1.05]">Colectiva Trashumante</h3>
+        <p class="sans-bold text-[11px] tracking-[0.3em] uppercase mt-3 text-ink/55">Festival cultural · SMA</p>
+        <p class="mt-5 text-[15px] text-ink/75 leading-[1.6] max-w-xl">Contenido en español, storytelling visual, calendario editorial y marketing de eventos para maximizar asistencia e impacto cultural.</p>
+      </div>
+      <div class="text-right">
+        <p class="sans-black text-[64px] md:text-[80px] leading-[0.85] text-klein">2k<span class="text-red">+</span></p>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/55 mt-2">asistentes verificados</p>
+      </div>
+    </article>
+    <div class="border-t hair mt-0"></div>
+
+    <p class="mt-10 sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/50">
+      casos verificados del portafolio · fuente: emkt.mx/portafolio
+    </p>
+  </div>
+</section>
+
+<!-- ========== MANIFIESTO ========== -->
+<section id="manifiesto" data-color="klein" class="bg-klein text-cream">
+  <div class="px-6 md:px-10 py-28 md:py-48 max-w-frame mx-auto">
+    <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-14 text-cream/55">/04 — manifiesto</div>
+    <blockquote class="serif leading-[0.98]" style="font-size: clamp(56px, 10vw, 180px);">
+      No decimos<br>
+      <em>que somos</em><br>
+      <span class="text-red">tecnología.</span><br>
+      Lo <em>demostramos</em><br>
+      en cómo <em>funciona</em><br>
+      el sitio.
+    </blockquote>
+
+    <div class="mt-24 grid md:grid-cols-3 gap-10 border-t hair-l pt-14">
+      <div>
+        <div class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-4">arquetipo 01 · primario</div>
+        <h3 class="serif text-[28px] leading-[1.05] mb-3"><em>El Sabio.</em></h3>
+        <p class="text-[14px] text-cream/75 leading-[1.55]">Conocimiento, claridad estratégica y criterio. Guiamos con contexto, no con fórmulas.</p>
+      </div>
+      <div>
+        <div class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-4">arquetipo 02</div>
+        <h3 class="serif text-[28px] leading-[1.05] mb-3"><em>El Creador.</em></h3>
+        <p class="text-[14px] text-cream/75 leading-[1.55]">Oficio y detalle. Construimos marcas con la precisión de la joyería y la paciencia de la cantera.</p>
+      </div>
+      <div>
+        <div class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-4">arquetipo 03</div>
+        <h3 class="serif text-[28px] leading-[1.05] mb-3"><em>El Guía.</em></h3>
+        <p class="text-[14px] text-cream/75 leading-[1.55]">El puente entre la precisión norteamericana y el alma mexicana. No traducimos: construimos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section id="contacto" data-color="red" class="bg-red text-cream rule-t">
+  <div class="px-6 md:px-10 py-24 md:py-40 max-w-frame mx-auto">
+    <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-10 text-cream/70">/05 — contacto</div>
+    <h2 class="sans-black" style="font-size: clamp(72px, 16vw, 260px); line-height: 0.82; letter-spacing: -0.045em;">
+      Hablemos.<br>
+      <span class="serif font-normal italic text-ink" style="letter-spacing: -0.015em;">Let's talk.</span>
+    </h2>
+    <div class="mt-20 grid md:grid-cols-2 gap-14 items-end">
+      <p class="serif text-[26px] md:text-[32px] leading-[1.1] max-w-lg">
+        Treinta minutos. Sin plantilla. Si lo tuyo no es un fit para EMKT, te decimos a quién llamar.
+      </p>
+      <div class="flex flex-col items-start md:items-end gap-5">
+        <a href="#" class="btn btn-cream">[correo de contacto] →</a>
+        <div class="flex gap-5 text-[12px] sans-bold uppercase tracking-[0.25em] text-cream/80">
+          <a href="#" class="u-link">whatsapp</a>
+          <a href="#" class="u-link">linkedin</a>
+          <a href="#" class="u-link">instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICACIONES ========== -->
+<section data-color="cream" class="bg-cream border-t hair">
+  <div class="px-6 md:px-10 py-20 md:py-28 max-w-frame mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+      <div>
+        <div class="sans-bold text-[12px] tracking-[0.3em] uppercase mb-6 text-ink/55">socios oficiales · official partners</div>
+        <h3 class="serif t-lg max-w-3xl">
+          Certificaciones<br>
+          <em>que respaldan</em>.
+        </h3>
+      </div>
+      <p class="serif italic text-[18px] md:text-[22px] text-ink/60 max-w-xs">Cinco plataformas. Un solo estándar de ejecución.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 border-t border-b hair divide-x divide-y md:divide-y-0 divide-ink/15">
+      <!-- Google Partner -->
+      <div class="flex flex-col items-center justify-center py-10 md:py-14 px-6">
+        <div class="sans-black text-[32px] leading-none">Google</div>
+        <div class="sans-bold text-[10px] tracking-[0.35em] uppercase text-ink/55 mt-3">partner</div>
+      </div>
+      <!-- Yelp -->
+      <div class="flex flex-col items-center justify-center py-10 md:py-14 px-6">
+        <div class="sans-black text-[32px] leading-none text-red">Yelp</div>
+        <div class="sans-bold text-[10px] tracking-[0.35em] uppercase text-ink/55 mt-3">advertising partner</div>
+      </div>
+      <!-- Meta -->
+      <div class="flex flex-col items-center justify-center py-10 md:py-14 px-6">
+        <div class="sans-black text-[32px] leading-none text-klein">Meta</div>
+        <div class="sans-bold text-[10px] tracking-[0.35em] uppercase text-ink/55 mt-3">business partner</div>
+      </div>
+      <!-- Brizy -->
+      <div class="flex flex-col items-center justify-center py-10 md:py-14 px-6">
+        <div class="sans-black text-[32px] leading-none">Brizy</div>
+        <div class="sans-bold text-[10px] tracking-[0.35em] uppercase text-ink/55 mt-3">trusted partner</div>
+      </div>
+      <!-- Shopify -->
+      <div class="flex flex-col items-center justify-center py-10 md:py-14 px-6">
+        <div class="sans-black text-[32px] leading-none">Shopify</div>
+        <div class="sans-bold text-[10px] tracking-[0.35em] uppercase text-ink/55 mt-3">partner</div>
+      </div>
+    </div>
+
+    <p class="mt-10 sans-bold text-[10px] tracking-[0.3em] uppercase text-ink/50 text-center">
+      reemplazar por los logos oficiales de cada plataforma en producción
+    </p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer data-color="ink" class="bg-ink text-cream px-6 md:px-10 py-16">
+  <div class="max-w-frame mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 items-start">
+      <div class="col-span-2 md:col-span-1">
+        <div style="line-height:0;">
+          <svg viewBox="0 0 815 204" style="width:200px;height:50px;" fill="currentColor" aria-label="EMKT"><use href="#emkt-wordmark"/></svg>
+        </div>
+        <p class="sans-bold text-[10px] tracking-[0.35em] uppercase text-cream/55 mt-4">elūvia marketing · est. 2024</p>
+      </div>
+      <div>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-3">san francisco</p>
+        <p class="font-mono tabular-nums text-[18px] sans-bold" id="clock-sf">—</p>
+        <p class="text-cream/60 text-[13px] mt-2">[dirección por confirmar]</p>
+      </div>
+      <div>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-3">san miguel de allende</p>
+        <p class="font-mono tabular-nums text-[18px] sans-bold" id="clock-sma">—</p>
+        <p class="text-cream/60 text-[13px] mt-2">[dirección por confirmar]</p>
+      </div>
+      <div>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-3">ecosistema</p>
+        <ul class="space-y-1.5 text-[13px] text-cream/80">
+          <li>Data Hub</li><li>Creative Branding</li><li>Production Lab</li><li>Shop</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sans-bold text-[10px] tracking-[0.3em] uppercase text-cream/55 mb-3">directo</p>
+        <ul class="space-y-1.5 text-[13px] text-cream/80">
+          <li><a href="#" class="u-link">[correo de contacto]</a></li>
+          <li><a href="#" class="u-link">whatsapp</a></li>
+          <li><a href="#" class="u-link">prensa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 pt-6 border-t hair-l flex flex-col md:flex-row justify-between gap-4 text-[11px] text-cream/50 sans-bold tracking-wider uppercase">
+      <p>© EMKT 2026 · california ↔ san miguel de allende</p>
+      <p>el código, los dominios y los datos son del cliente.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* =========== ADAPTIVE HEADER COLOR BY SECTION =========== */
+  const header = document.getElementById('site-header');
+  const sections = Array.from(document.querySelectorAll('[data-color]')).filter(el => el !== header);
+
+  function updateHeaderColor() {
+    const probeY = 36; // just under the top edge
+    let current = null;
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= probeY && r.bottom > probeY) { current = sec; break; }
+    }
+    if (current && current.dataset.color) {
+      header.setAttribute('data-color', current.dataset.color);
+    }
+  }
+  updateHeaderColor();
+  window.addEventListener('scroll',  updateHeaderColor, { passive: true });
+  window.addEventListener('resize',  updateHeaderColor);
+
+  /* =========== FULLSCREEN MENU OVERLAY =========== */
+  const menuBtn = document.getElementById('menu-btn');
+  const overlay = document.getElementById('menu-overlay');
+  const hoverBlock = document.getElementById('menu-hover-block');
+  const hoverNum   = document.getElementById('menu-hover-num');
+  const hoverLabel = document.getElementById('menu-hover-label');
+  const hoverTitle = document.getElementById('menu-hover-title');
+  const hoverMeta  = document.getElementById('menu-hover-meta');
+
+  function openMenu() {
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    menuBtn.classList.add('is-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    menuBtn.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  window.closeMenu = closeMenu;
+
+  menuBtn.addEventListener('click', () => {
+    const open = overlay.classList.contains('is-open');
+    open ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeMenu();
+  });
+
+  /* Hover on menu items — updates left color block */
+  document.querySelectorAll('#menu-overlay .menu-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const { color, num, label, title, countries } = item.dataset;
+      hoverBlock.setAttribute('data-color', color);
+      if (hoverNum)   hoverNum.textContent   = num;
+      if (hoverLabel) hoverLabel.textContent = label;
+      if (hoverTitle) hoverTitle.innerHTML   = title;
+      if (hoverMeta)  hoverMeta.textContent  = countries;
+    });
+    item.addEventListener('click', () => {
+      setTimeout(closeMenu, 180);
+    });
+  });
+
+  /* =========== LOCAL CLOCKS =========== */
+  function fmt(tz) {
+    try {
+      return new Intl.DateTimeFormat('es-MX', { timeZone: tz, hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date());
+    } catch (e) { return '—'; }
+  }
+  function tick() {
+    const sfs = [document.getElementById('clock-sf'), document.getElementById('menu-clock-sf')];
+    const sms = [document.getElementById('clock-sma'), document.getElementById('menu-clock-sma')];
+    const sf = fmt('America/Los_Angeles'), sm = fmt('America/Mexico_City');
+    sfs.forEach(el => { if (el) el.textContent = sf; });
+    sms.forEach(el => { if (el) el.textContent = sm; });
+  }
+  tick(); setInterval(tick, 30000);
+</script>
+
+</body>
+</html>
